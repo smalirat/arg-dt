@@ -1,0 +1,35 @@
+.results-page { display: flex; flex-direction: column; gap: 24px; }
+.result-hero { padding: 32px 38px; background: linear-gradient(115deg, #241831, #12111c); display: flex; justify-content: space-between; align-items: center; }
+.result-hero h1 { font-family: Oswald; font-size: 55px; margin: 12px 0 3px; text-transform: uppercase; line-height: 1.1; }
+.result-hero p { margin: 0; color: #938c9e; }
+.performance { text-align: right; display: flex; flex-direction: column; }
+.performance strong { font-family: Oswald; font-size: 30px; color: #ff8b5b; }
+.performance span { color: #888197; font-size: 11px; text-transform: uppercase; }
+
+.results-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.standings, .rankings { padding: 22px; }
+
+.standing-head, .standing-row { display: grid; grid-template-columns: 35px 1fr 44px 44px 50px; align-items: center; padding: 9px 8px; font-size: 12px; }
+.standing-head { color: #81798f; font-size: 9px; text-transform: uppercase; border-bottom: 1px solid #302b3e; margin-top: 14px; }
+.standing-row { border-bottom: 1px solid #252231; }
+.standing-row.selected { background: #2a2038; color: #ffc1a8; border-radius: 7px; }
+
+.ranking-row { display: grid; grid-template-columns: 38px 1fr auto; gap: 10px; align-items: center; padding: 11px 4px; border-bottom: 1px solid #292536; }
+.ranking-row > span:nth-child(2) { display: flex; flex-direction: column; }
+.ranking-row small { color: #837c91; font-size: 10px; margin-top: 3px; }
+.rank { color: #777083; font-family: Oswald; font-size: 18px; }
+.score { font-family: Oswald; color: #ff8b5b; font-size: 19px; }
+.change { width: 34px; height: 28px; display: grid; place-items: center; border-radius: 6px; font-weight: 700; font-size: 12px; }
+.change.up { background: #28213a; color: #c3a4ff; }
+.change.down { background: #3f2028; color: #ff8f99; }
+.empty-state { color: #888197; padding: 25px 0; }
+.bottom-actions { display: flex; justify-content: flex-end; gap: 10px; }
+
+@media (max-width: 950px) {
+  .results-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 700px) {
+  .result-hero { align-items: flex-start; gap: 25px; flex-direction: column; }
+  .performance { text-align: left; }
+}

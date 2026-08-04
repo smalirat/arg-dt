@@ -1,0 +1,57 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap');
+
+:root {
+  font-family: 'DM Sans', sans-serif;
+  color: #f7f5ff;
+  background: #0a0a12;
+  font-synthesis: none;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: radial-gradient(circle at 15% 10%, #22183d 0, transparent 32%), #0a0a12;
+  color: #f7f5ff;
+}
+
+button, select { font: inherit; }
+.app-shell { min-height: 100vh; }
+
+/* =========================================
+   TOPBAR & LAYOUT COMPARTIDO
+========================================= */
+.topbar {
+  height: 76px; padding: 0 4vw; display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid #2c2939; background: rgba(10,10,18,0.84);
+  backdrop-filter: blur(16px); position: sticky; top: 0; z-index: 20;
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-mark {
+  width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center;
+  background: #ff7a45; color: #160b08; font-family: Oswald; font-size: 23px; font-weight: 700; transform: skew(-7deg);
+}
+.brand div { display: flex; flex-direction: column; }
+.brand strong { font-family: Oswald; letter-spacing: 1.5px; }
+.brand small { color: #88839b; }
+
+.page { width: min(1400px, 92vw); margin: 0 auto; padding: 52px 0 80px; }
+.panel { background: #12111c; border: 1px solid #302c40; border-radius: 18px; box-shadow: 0 20px 70px rgba(0,0,0,0.24); }
+.eyebrow { display: inline-flex; gap: 7px; align-items: center; color: #ff9a72; font-size: 12px; font-weight: 700; text-transform: uppercase; }
+
+/* TYPOGRAPHY & BUTTONS SHARED */
+.section-title, .panel-heading { display: flex; justify-content: space-between; align-items: center; }
+.section-title small, .panel-heading small { font-size: 10px; color: #8c849f; letter-spacing: 1.5px; font-weight: 700; }
+.section-title h2, .panel-heading h2 { font-family: Oswald; text-transform: uppercase; margin: 4px 0 0; font-size: 27px; }
+
+.ghost-button, .primary-button { border: 0; border-radius: 10px; padding: 12px 17px; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; font-weight: 700; }
+.ghost-button { background: #191725; color: #e3dfec; border: 1px solid #38334a; }
+.primary-button { background: #ff7a45; color: #1b0c08; }
+.text-button { background: transparent; color: #aaa4b8; border: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px; font-weight: 700; }
+
+@media (max-width: 700px) {
+  .page { width: 94vw; padding-top: 30px; }
+  .topbar { padding: 0 3vw; }
+  .brand small { display: none; }
+}
