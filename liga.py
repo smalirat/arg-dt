@@ -3,6 +3,7 @@ import random
 import math
 import itertools
 from calificaciones import simular_calificaciones_partido_con_seleccion, calcular_valoracion_anual
+from actualizaciones import actualizar_plantel_por_torneo
 
 ARCHIVO_SEMILLA = "seed_lpf_v8.json"
 EQUIPO_USUARIO = "River Plate"
@@ -50,13 +51,15 @@ def cargar_equipos(filename):
 
 def seleccionar_plantel_usuario(plantel, nombre_torneo):
     print(f"\n{'='*65}")
-    print(f"📋 CARGANDO ALINEACIÓN AUTOMÁTICA PARA EL {nombre_torneo.upper()}")
+    print(f"📋 CARGANDO 11 IDEAL Y 12 SUPLENTES (RIVER) - {nombre_torneo.upper()}")
     print(f"{'='*65}")
     
-    titulares = [0, 3, 4, 5, 6, 11, 12, 13, 19, 20, 22]
-    suplentes = [1, 7, 14, 18, 21, 23, 24]
+    # 11 Titulares optimizados para tu plantel
+    titulares = [0, 3, 4, 5, 6, 13, 14, 16, 23, 24, 25]
+    # 12 Suplentes en el banco
+    suplentes = [1, 2, 7, 8, 9, 10, 11, 12, 15, 17, 18, 19]
     
-    print("✅ ¡11 titular y suplentes cargados con éxito!")
+    print("✅ ¡Alineación de River cargada con éxito!")
     return titulares, suplentes
 
 def imprimir_tabla(titulo, lista_tabla):
@@ -67,7 +70,7 @@ def imprimir_tabla(titulo, lista_tabla):
         ovr_promedio = round(eq['objeto']['poder'], 1)
         print(f"{i+1:<3} | {eq['nombre']:<25} | {ovr_promedio:<4} | {eq['pts']:<3} | {eq['pj']:<2} | {eq['pg']:<2} | {eq['pe']:<2} | {eq['pp']:<2} | {eq['gf']:<3} | {eq['gc']:<3} | {eq['dif']:<3}")
 
-def simular_torneo_grupos(grupo, equipo_usuario_obj, t_idx, s_idx, historial_usuario):
+def simular_torneo_grupos(grupo, t_idx, s_idx, historial_torneo):
     tabla = {eq['nombre']: {"pts": 0, "pj": 0, "pg": 0, "pe": 0, "pp": 0, "gf": 0, "gc": 0, "objeto": eq} for eq in grupo}
     cruces = list(itertools.combinations(grupo, 2))
     
@@ -82,13 +85,12 @@ def simular_torneo_grupos(grupo, equipo_usuario_obj, t_idx, s_idx, historial_usu
         tabla[visitante['nombre']]["gf"] += gv
         tabla[visitante['nombre']]["gc"] += gl
         
-        # Si juega el usuario en fase de grupos, registramos sus calificaciones anuales
         if local['nombre'] == EQUIPO_USUARIO:
             partido_notas = simular_calificaciones_partido_con_seleccion(local['players'], gl, gv, t_idx, s_idx)
-            historial_usuario.append(partido_notas)
+            historial_torneo.append(partido_notas)
         elif visitante['nombre'] == EQUIPO_USUARIO:
             partido_notas = simular_calificaciones_partido_con_seleccion(visitante['players'], gv, gl, t_idx, s_idx)
-            historial_usuario.append(partido_notas)
+            historial_torneo.append(partido_notas)
             
         if gl > gv:
             tabla[local['nombre']]["pts"] += 3
@@ -113,34 +115,34 @@ def simular_torneo_grupos(grupo, equipo_usuario_obj, t_idx, s_idx, historial_usu
     lista_tabla.sort(key=lambda x: (x['pts'], x['dif'], x['gf']), reverse=True)
     return lista_tabla
 
-def simular_mata_mata(eq1, eq2, t_idx, s_idx, historial_usuario):
+def simular_mata_mata(eq1, eq2, t_idx, s_idx, historial_torneo):
     gl, gv = simular_partido(eq1, eq2, es_playoff=True)
     
     if eq1['nombre'] == EQUIPO_USUARIO:
         partido_notas = simular_calificaciones_partido_con_seleccion(eq1['players'], gl, gv, t_idx, s_idx)
-        historial_usuario.append(partido_notas)
+        historial_torneo.append(partido_notas)
     elif eq2['nombre'] == EQUIPO_USUARIO:
         partido_notas = simular_calificaciones_partido_con_seleccion(eq2['players'], gv, gl, t_idx, s_idx)
-        historial_usuario.append(partido_notas)
+        historial_torneo.append(partido_notas)
         
     if gl > gv: return eq1, f"{gl}-{gv}"
     elif gv > gl: return eq2, f"{gl}-{gv}"
     else: return (eq1 if random.random() < 0.5 else eq2), f"{gl}-{gv} (Penales)"
 
-def simular_copa_liga(equipos, año, semestre, historial_usuario):
+def simular_copa_liga(equipos, año, semestre):
     print(f"\n{'='*75}")
     print(f"🏆 INICIANDO COPA DE LA LIGA - AÑO {año} ({semestre.upper()})")
     print(f"{'='*75}")
     
-    # Buscar el objeto del equipo usuario para el selector
+    historial_torneo = []
     eq_usuario_obj = next(eq for eq in equipos if eq['nombre'] == EQUIPO_USUARIO)
     t_idx, s_idx = seleccionar_plantel_usuario(eq_usuario_obj['players'], semestre)
     
     grupo_a = [equipos[i] for i in range(len(equipos)) if i % 2 == 0]
     grupo_b = [equipos[i] for i in range(len(equipos)) if i % 2 != 0]
     
-    tabla_a = simular_torneo_grupos(grupo_a, eq_usuario_obj, t_idx, s_idx, historial_usuario)
-    tabla_b = simular_torneo_grupos(grupo_b, eq_usuario_obj, t_idx, s_idx, historial_usuario)
+    tabla_a = simular_torneo_grupos(grupo_a, t_idx, s_idx, historial_torneo)
+    tabla_b = simular_torneo_grupos(grupo_b, t_idx, s_idx, historial_torneo)
     
     imprimir_tabla("TABLA ZONA A (Clasifican los 8 primeros)", tabla_a)
     imprimir_tabla("TABLA ZONA B (Clasifican los 8 primeros)", tabla_b)
@@ -155,52 +157,69 @@ def simular_copa_liga(equipos, año, semestre, historial_usuario):
     print("\n--- PLAYOFFS COPA DE LA LIGA ---")
     cuartos = []
     for l, v in octavos:
-        ganador, res = simular_mata_mata(l, v, t_idx, s_idx, historial_usuario)
+        ganador, res = simular_mata_mata(l, v, t_idx, s_idx, historial_torneo)
         cuartos.append(ganador)
         
     semis = []
     for i in range(0, 8, 2):
-        ganador, res = simular_mata_mata(cuartos[i], cuartos[i+1], t_idx, s_idx, historial_usuario)
+        ganador, res = simular_mata_mata(cuartos[i], cuartos[i+1], t_idx, s_idx, historial_torneo)
         semis.append(ganador)
         
     finalistas = []
     for i in range(0, 4, 2):
-        ganador, res = simular_mata_mata(semis[i], semis[i+1], t_idx, s_idx, historial_usuario)
+        ganador, res = simular_mata_mata(semis[i], semis[i+1], t_idx, s_idx, historial_torneo)
         finalistas.append(ganador)
         
-    campeon, res_final = simular_mata_mata(finalistas[0], finalistas[1], t_idx, s_idx, historial_usuario)
+    campeon, res_final = simular_mata_mata(finalistas[0], finalistas[1], t_idx, s_idx, historial_torneo)
     subcampeon = finalistas[1] if finalistas[0]['nombre'] == campeon['nombre'] else finalistas[0]
     
     print(f"\n⭐ FINAL: {campeon['nombre']} venció a {subcampeon['nombre']} por {res_final}")
+    
+    # Reporte y Revalorización al finalizar cada torneo individual
+    ranking_torneo = calcular_valoracion_anual(historial_torneo, eq_usuario_obj['players'])
+    
+    print(f"\n=======================================================")
+    print(f" ⭐ CALIFICACIONES DEL {semestre.upper()} - {EQUIPO_USUARIO.upper()}")
+    print(f"=======================================================")
+    print(f"{'POS':<4} | {'JUGADOR':<25} | {'ROL/POS':<8} | {'PJ':<4} | {'PROM.'}")
+    print("-" * 55)
+    for idx, r in enumerate(ranking_torneo):
+        prom_str = str(r['promedio']) if r['partidos'] > 0 else "SIN PJ"
+        print(f"{idx+1:<4} | {r['jugador']:<25} | {r['pos']:<8} | {r['partidos']:<4} | {prom_str}")
+        
+    # Aplicar revalorización post-torneo llamando al módulo externo
+    eq_usuario_obj['players'], cambios = actualizar_plantel_por_torneo(eq_usuario_obj['players'], ranking_torneo)
+    
+    if cambios:
+        print(f"\n=======================================================")
+        print(f" 📈 REVALORIZACIÓN DE PLANTEL POST-{semestre.upper()}")
+        print(f"=======================================================")
+        print(f"{'JUGADOR':<25} | {'POS':<4} | {'OVR ANTERIOR'} -> {'OVR NUEVO'}")
+        print("-" * 50)
+        for c in cambios:
+            signo = "+" if c['diff'] > 0 else ""
+            print(f"{c['nombre']:<25} | {c['pos']:<4} | {c['viejo']}            -> {c['nuevo']} ({signo}{c['diff']})")
+
+    # Actualizar poder general del equipo basado en las nuevas valoraciones
+    eq_usuario_obj['poder'] = sum(p['overall'] for p in eq_usuario_obj['players']) / len(eq_usuario_obj['players'])
+
     return campeon['nombre']
 
 if __name__ == "__main__":
     try:
         equipos = cargar_equipos(ARCHIVO_SEMILLA)
         palmares = []
-        historial_anual_usuario = []
         
-        # Simulamos los dos torneos del año (Apertura y Clausura)
         for año in range(1, 2):
             for semestre in ["Apertura", "Clausura"]:
-                campeon = simular_copa_liga(equipos, año, semestre, historial_anual_usuario)
+                campeon = simular_copa_liga(equipos, año, semestre)
                 palmares.append(f"Año {año} - {semestre}: {campeon}")
             
         print("\n=======================================================")
-        print(" 📜 RESUMEN DE CAMPEONES")
+        print(" 📜 RESUMEN DE CAMPEONES ANUALES")
         print("=======================================================")
         for titulo in palmares:
             print(titulo)
-            
-        # Reporte de Valoraciones Anuales del Plantel del Usuario
-        ranking_anual = calcular_valoracion_anual(historial_anual_usuario)
-        print(f"\n=======================================================")
-        print(f" ⭐ VALORACIONES ANUALES DEL PLANTEL: {EQUIPO_USUARIO.upper()}")
-        print(f"=======================================================")
-        print(f"{'POS':<4} | {'JUGADOR':<25} | {'PJ':<4} | {'PROM. AÑAL'}")
-        print("-" * 45)
-        for r in ranking_anual:
-            print(f"{r['pos']:<4} | {r['jugador']:<25} | {r['partidos']:<4} | {r['promedio']}")
             
     except FileNotFoundError:
         print(f"❌ Error: No se encontró '{ARCHIVO_SEMILLA}'. Ejecutá primero el generador de la semilla.")

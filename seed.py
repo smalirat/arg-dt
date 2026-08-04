@@ -26,43 +26,42 @@ FIRST_NAMES = [
     "Gastón", "Sebastián", "Leandro", "Jonathan", "Jonatan", "Cristian", "Christian", 
     "Hernán", "Mariano", "Rodrigo", "Emanuel", "Manuel", "Ariel", "Darío", "Iván", 
     "Patricio", "Mauro", "Ramiro", "Alan", "Fabián", "Mauricio", "Néstor", "Héctor", 
-    "Horacio", "Raúl", "Alberto", "Marcos", "Hugo", "Oscar",
+    "Horacio", "Raúl", "Alberto", "Marcos", "Hugo", "Oscar", "Javier",
     "Mateo", "Thiago", "Bautista", "Lautaro", "Enzo", "Julián", "Emiliano", "Lisandro", 
     "Gonzalo", "Valentín", "Brian", "Braian", "Brayan", "Kevin", "Joaquín", "Felipe", 
     "Jeremías", "Ian", "Gino", "Renzo", "Leonel", "Milton", "Nahuel", "Ciro", "Milo", 
     "Benjamín", "Alejo", "Ulises", "Máximo", "Simón", "Lorenzo", "Santino", "Vicente", "Amadeo", "Demian", "Nehuén", "Uriel", "Tiziano", "Teo", "Vito", "Cruz", 
-    "Segundo", "Rufino", "Silvestre", "Baltazar", "Damián", "Exequiel","Esequiel", "Félix", 
-    "Germán", "Ismael", "Tobías", "Fausto", "Gerónimo", "Camilo", "Ezequiel", "Elías", "Cristhian", "Cristian"
-    "Cristobal", "Juan Martín", "Juan Ignacio", "Juan Cruz", "Juan Manuel", "Juan Pablo", "Juan José","Juan Sebastián", "Juan Bautista", 
-    "Juan Nicolás", "Juan Ignacio", "Juan Manuel",
+    "Segundo", "Rufino", "Silvestre", "Baltazar", "Damián", "Esequiel", "Félix", 
+    "Germán", "Ismael", "Tobías", "Fausto", "Gerónimo", "Camilo", "Elías", "Cristhian", 
+    "Cristobal", "Juan Martín", "Juan Ignacio", "Juan Cruz", "Juan Manuel", "Juan Pablo", "Juan José", "Juan Sebastián", "Juan Bautista", 
+    "Juan Nicolás"
 ]
 
-LAST_NAMES = [
-    # Muy comunes
+# Apellidos divididos en tres categorías según su frecuencia real
+APELLIDOS_COMUNES = [
     "González", "Gonzáles", "Rodríguez", "Gómez", "Fernández", "López", "Díaz", 
     "Martínez", "Pérez", "Romero", "Sánchez", "García", "Sosa", "Benítez", "Ramírez", 
     "Torres", "Ruiz", "Flores", "Álvarez", "Acosta", "Rojas", "Medina", "Roldán", 
     "Cabrera", "Cruz", "Quiroga", "Suárez", "Giménez", "Jiménez", "Silva", "Navarro",
-    
-    # Un poco menos 
     "Domínguez", "Mansilla", "Ríos", "Blanco", "Guzmán", "Mendoza", "Aguilar", 
     "Castillo", "Delgado", "Vega", "Ledesma", "Alarcón", "Soto", "Figueroa", "Coronel", 
     "Moreno", "Cáceres", "Paz", "Peralta", "Escobar", "Farias", "Valdés", "Valdez", 
     "Villar", "Iglesias", "Gallo", "Rubio", "Marín", "Arce", "Beltrán", "Menéndez", 
     "Ponce", "Zárate", "Bustos", "Chávez", "Gutiérrez", "Aguirre", "Villalba", "Godoy", 
     "Méndez", "Pino", "Luna", "Palacios", "Mercado", "Maidana", "Barco", "Carrizo"
-    
-    # Comunes pero con menos densidad 
+]
+
+APELLIDOS_INTERMEDIOS = [
     "Mac Allister", "Ferrari", "Russo", "Rossi", "Bianchi", "Villanueva", "Montes", 
     "Orellana", "Pacheco", "Santillán", "Correa", "Almada", "Barrios", "Ceballos", 
     "Gimeno", "Salinas", "Herrera", "Vázquez", "Basile", "Paredes",
     "De Elía", "De la Cruz", "Di Yorio", "Del Valle", "Etcheverry", "Pueyrredón", 
     "Alzamora", "Arruabarrena", "Goycochea", "Irigoyen", "Zelaya", "Borda", "Bu", 
     "Lombardo", "Coria", "Ahumada", "Bogado", "Ocampos", "Pochettino", "Almirón", "Gallardo",
-    "Alonso", "Cavallaro", "Cavallo"
+    "Alonso", "Cavallaro", "Cavallo", "Palavecino", "Villagra"
+]
 
-    
-    # Ex jugadores/icónicos / (Los dejamos últimos para que salgan poco)
+APELLIDOS_ICONICOS = [
     "Riquelme", "Palermo", "Maradona", "Messi", "Kempes", "Passarella", "Gareca", 
     "Zanetti", "Mascherano", "Di María", "Agüero", "Higuaín", 
     "Tévez", "Rojo", "Otamendi", "De Paul", "Armani", "Tagliafico", "Pezzella", 
@@ -71,8 +70,28 @@ LAST_NAMES = [
     "Verón", "Ruggeri", "Caniggia", "Burruchaga", "Valdano", "Bochini", 
     "Francescoli", "Ortega", "Aimar", "Saviola", "Sorín", "Ayala", "Samuel", "Milito", 
     "Cambiasso", "Abbondanzieri", "Schiavi", "Ibarra", "Clemente", "Battaglia", 
-    "Gago", "Banega", "Lavezzi", "Heinze", "Zabaleta", "Andújar"
+    "Gago", "Banega", "Lavezzi", "Heinze", "Zabaleta", "Andújar", "Quint", "Massa", "Macri"
 ]
+
+def generar_nombre_jugador():
+    """Genera un nombre completo combinando nombres y apellidos con distribución lógica."""
+    nombre = random.choice(FIRST_NAMES)
+    
+    # Sistema de pesos: 65% Comunes, 28% Intermedios/Compuestos, 7% Icónicos
+    categoria_apellido = random.choices(
+        ["comun", "intermedio", "iconico"], 
+        weights=[0.67, 0.31, 0.02], 
+        k=1
+    )[0]
+    
+    if categoria_apellido == "comun":
+        apellido = random.choice(APELLIDOS_COMUNES)
+    elif categoria_apellido == "intermedio":
+        apellido = random.choice(APELLIDOS_INTERMEDIOS)
+    else:
+        apellido = random.choice(APELLIDOS_ICONICOS)
+        
+    return f"{nombre} {apellido}"
 
 def generate_player(position, team_base_rating, age):
     # 1. Modificador de Overall Base por Edad
@@ -124,7 +143,7 @@ def generate_player(position, team_base_rating, age):
         potential = max(rating, min(92, raw_potential))
 
     return {
-        "name": f"{random.choice(FIRST_NAMES)} {random.choice(LAST_NAMES)}",
+        "name": generar_nombre_jugador(),
         "position": position,
         "age": age,
         "overall": rating,
@@ -140,16 +159,17 @@ def generate_league(teams_data):
         num_u20 = random.randint(3, 5) 
         ages = random.choices(range(16, 20), weights=[1, 2, 4, 6], k=num_u20)
         
-        # Resto del plantel (20 a 40 años)
+        # Resto del plantel (Ampliando distribución para 30 jugadores)
         adult_weights = [8, 9, 10, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1] 
-        ages += random.choices(range(20, 41), weights=adult_weights, k=25 - num_u20)
+        ages += random.choices(range(20, 41), weights=adult_weights, k=30 - num_u20)
         random.shuffle(ages)
         
         squad = []
+        # Plantel ampliado a 30: 3 GK, 10 DF, 10 MF, 7 FW
         for _ in range(3): squad.append(generate_player("GK", oa, ages.pop()))
-        for _ in range(8): squad.append(generate_player("DF", oa, ages.pop()))
-        for _ in range(8): squad.append(generate_player("MF", oa, ages.pop()))
-        for _ in range(6): squad.append(generate_player("FW", oa, ages.pop()))
+        for _ in range(10): squad.append(generate_player("DF", oa, ages.pop()))
+        for _ in range(10): squad.append(generate_player("MF", oa, ages.pop()))
+        for _ in range(7): squad.append(generate_player("FW", oa, ages.pop()))
             
         squad.sort(key=lambda x: (pos_order[x['position']], -x['overall']))
         

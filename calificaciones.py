@@ -15,10 +15,6 @@ def calcular_puntaje_jugador(player_overall, equipo_gano):
     return max(5.0, min(9.8, round(puntaje_final, 1)))
 
 def simular_calificaciones_partido_con_seleccion(plantel, goles_a_favor, goles_en_contra, titulares_idx, suplentes_idx):
-    """
-    Selecciona 11 titulares y 5 relevos basándose en las preferencias del DT,
-    pero permitiendo rotación orgánica por el sistema de porcentajes.
-    """
     if goles_a_favor > goles_en_contra:
         estado_partido = "gano"
     elif goles_a_favor == goles_en_contra:
@@ -26,57 +22,82 @@ def simular_calificaciones_partido_con_seleccion(plantel, goles_a_favor, goles_e
     else:
         estado_partido = "perdio"
         
-    # Asignar chances de jugar según si el DT los eligió o no
-    pesos = []
-    for idx, p in enumerate(plantel):
-        if idx in titulares_idx:
-            peso = 0.85 # Alta chance de ser titular
-        elif idx in suplentes_idx:
-            peso = 0.50 # Media chance (entra desde el banco)
+    # Separar arqueros y jugadores de campo
+    arq_indices = [i for i, p in enumerate(plantel) if p['position'] == "GK"]
+    campo_indices = [i for i, p in enumerate(plantel) if p['position'] != "GK"]
+    
+    # Regla de arqueros: rotación mínima del titular al suplente
+    if arq_indices:
+        arq_titular = next((i for i in arq_indices if i in titulares_idx), arq_indices[0])
+        arq_suplentes = [i for i in arq_indices if i != arq_titular]
+        
+        if arq_suplentes and random.random() < 0.015:
+            portero_elegido = random.choice(arq_suplentes)
         else:
-            peso = 0.10 # Baja chance (suplente colgado / reserva)
-        pesos.append(peso)
+            portero_elegido = arq_titular
+    else:
+        portero_elegido = None
+
+    # Pesos tácticos para jugadores de campo
+    pesos_campo = []
+    for idx in campo_indices:
+        if idx in titulares_idx:
+            peso = 0.92  # Titulares habituales
+        elif idx in suplentes_idx:
+            peso = 0.40  # Jugadores del banco (12 disponibles)
+        else:
+            peso = 0.02  # Colgados / Reserva fuera de convocatoria
+        pesos_campo.append(peso)
         
-    # Elegir 11 titulares del partido mediante sorteo ponderado
-    titulares_indices = random.choices(range(len(plantel)), weights=pesos, k=11)
-    while len(set(titulares_indices)) < 11:
-        titulares_indices = random.choices(range(len(plantel)), weights=pesos, k=11)
+    necesita_campo = 10 if portero_elegido is not None else 11
+    titulares_campo = random.choices(campo_indices, weights=pesos_campo, k=necesita_campo)
+    while len(set(titulares_campo)) < necesita_campo:
+        titulares_campo = random.choices(campo_indices, weights=pesos_campo, k=necesita_campo)
         
-    # Elegir 5 suplentes que ingresan entre los no titulares
-    no_titulares = [i for i in range(len(plantel)) if i not in titulares_indices]
-    suplentes_ingresados = random.sample(no_titulares, min(5, len(no_titulares)))
+    titulares_indices = list(set(titulares_campo))
+    if portero_elegido is not None:
+        titulares_indices.append(portero_elegido)
+        
+    # De los 12 suplentes en el banco, exactamente 5 ingresan a la cancha por partido
+    convocados_banco = [i for i in suplentes_idx if i in campo_indices and i not in titulares_indices]
+    if not convocados_banco:
+        convocados_banco = [i for i in campo_indices if i not in titulares_indices]
+        
+    suplentes_ingresados = random.sample(convocados_banco, min(5, len(convocados_banco)))
     
     calificaciones_partido = {}
     
     for idx in titulares_indices:
         p = plantel[idx]
         nota = calcular_puntaje_jugador(p['overall'], estado_partido)
-        calificaciones_partido[p['name']] = {"pos": p['position'], "nota": nota, "jugados": 1}
+        calificaciones_partido[p['name']] = {"pos": p['position'], "nota": nota, "partidos": 1}
         
     for idx in suplentes_ingresados:
         p = plantel[idx]
-        nota = calcular_puntaje_jugador(p['overall'] - 0.5, estado_partido)
-        calificaciones_partido[p['name']] = {"pos": p['position'], "nota": nota, "jugados": 1}
+        nota = calcular_puntaje_jugador(p['overall'] - 0.4, estado_partido)
+        calificaciones_partido[p['name']] = {"pos": p['position'], "nota": nota, "partidos": 1}
         
     return calificaciones_partido
 
-def calcular_valoracion_anual(historial_partidos_plantel):
-    """
-    Calcula el promedio anual de calificaciones de cada jugador basándose 
-    en todos los partidos en los que participó durante la temporada.
-    """
+def calcular_valoracion_anual(historial_partidos_plantel, plantel_completo):
     acumulador = {}
+    
+    for p in plantel_completo:
+        acumulador[p['name']] = {"pos": p['position'], "suma_notas": 0.0, "partidos": 0}
     
     for partido in historial_partidos_plantel:
         for nombre, datos in partido.items():
-            if nombre not in acumulador:
-                acumulador[nombre] = {"pos": datos["pos"], "suma_notas": 0.0, "partidos": 0}
-            acumulador[nombre]["suma_notas"] += datos["nota"]
-            acumulador[nombre]["partidos"] += 1
+            if nombre in acumulador:
+                acumulador[nombre]["suma_notas"] += datos["nota"]
+                acumulador[nombre]["partidos"] += datos["partidos"]
             
     ranking_anual = []
     for nombre, data in acumulador.items():
-        promedio = round(data["suma_notas"] / data["partidos"], 2)
+        if data["partidos"] > 0:
+            promedio = round(data["suma_notas"] / data["partidos"], 2)
+        else:
+            promedio = 0.0 
+            
         ranking_anual.append({
             "jugador": nombre,
             "pos": data["pos"],
@@ -84,5 +105,5 @@ def calcular_valoracion_anual(historial_partidos_plantel):
             "promedio": promedio
         })
         
-    ranking_anual.sort(key=lambda x: x['promedio'], reverse=True)
+    ranking_anual.sort(key=lambda x: (x['promedio'], x['partidos']), reverse=True)
     return ranking_anual
