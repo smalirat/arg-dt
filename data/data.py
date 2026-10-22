@@ -1,9 +1,13 @@
+import os
 import requests
 import json
 import time
 
-# Reemplazá esto por tu clave real que sacás del dashboard de API-Football
-API_KEY = '553842ba790e80c4f9a5c306699f2bcd'
+# La clave del dashboard de API-Football se lee de la variable de entorno
+# API_FOOTBALL_KEY (no se guarda en el código)
+API_KEY = os.getenv('API_FOOTBALL_KEY')
+if not API_KEY:
+    raise SystemExit("Falta la variable de entorno API_FOOTBALL_KEY (ver data/.env.example).")
 headers = {
     'x-apisports-key': API_KEY
 }
