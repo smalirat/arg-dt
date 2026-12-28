@@ -1,9 +1,9 @@
 import { useMemo, useState } from 'react';
 import { RefreshCw } from 'lucide-react';
-import { generateWorld } from './engine/generador';
+import { generateWorld, generarAgentesLibres } from './engine/generador';
 import { simularTemporadaGlobal } from './engine/liga';
 import { autoSelect, type FormationName } from './engine/tactics';
-import type { SimulationResult, Team } from './engine/types';
+import type { Player, SimulationResult, Team } from './engine/types';
 
 import StartScreen from './components/StartScreen';
 import SquadScreen from './components/SquadScreen';
@@ -13,6 +13,7 @@ type Screen = 'start' | 'squad' | 'results';
 
 export default function App() {
   const [world, setWorld] = useState<Record<string, Team[]>>(() => generateWorld());
+  const [freeAgents, setFreeAgents] = useState<Player[]>(() => generarAgentesLibres());
   const [activeLeagueId, setActiveLeagueId] = useState('arg_lpf');
   
   const league = world[activeLeagueId];
@@ -34,6 +35,7 @@ export default function App() {
 
   function newGame() {
     setWorld(generateWorld());
+    setFreeAgents(generarAgentesLibres());
     setTeamName('');
     setFormation('4-3-3');
     setStartersBySlot({});
@@ -108,13 +110,14 @@ export default function App() {
     if (!team || !squadComplete) return;
     const started = performance.now();
     
-    const simulation = simularTemporadaGlobal(world, activeLeagueId, team.nombre, starters, bench);
+    const simulation = simularTemporadaGlobal(world, freeAgents, activeLeagueId, team.nombre, starters, bench);
     setElapsed(performance.now() - started);
     
     setWorld(simulation.mundoActualizado);
+    setFreeAgents(simulation.libresActualizados); 
     setResult(simulation);
     setScreen('results');
-  }
+}
 
   return (
     <main className="app-shell">

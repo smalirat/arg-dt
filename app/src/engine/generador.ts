@@ -200,3 +200,24 @@ export function generateWorld(): Record<string, Team[]> {
 
     return world;
 }
+
+export function generarAgentesLibres(): Player[] {
+    const libres: Player[] = [];
+    const config = [
+        { pos: 'GK', count: 60 },
+        { pos: 'DF', count: 200 },
+        { pos: 'MF', count: 200 },
+        { pos: 'FW', count: 140 }
+    ];
+
+    config.forEach(({ pos, count }) => {
+        for (let i = 0; i < count; i++) {
+            // Base media variada para que haya cracks libres y también relleno
+            const baseRating = Math.floor(Math.random() * 25) + 60; 
+            const age = Math.floor(Math.random() * 17) + 18;
+            libres.push(generatePlayer(pos, baseRating, age, 'Argentina'));
+        }
+    });
+
+    return libres;
+}

@@ -1,7 +1,8 @@
-export const SOUTH_AMERICA_LEAGUES: Record<string, { country: string, name: string, teams: [string, number][] }> = {
+export const SOUTH_AMERICA_LEAGUES: Record<string, { country: string, name: string, formato: string, teams: [string, number][] }> = {
     'arg_lpf': {
         country: 'Argentina',
         name: 'Primera División',
+        formato: 'copa_de_la_liga',
         teams: [
             ["River Plate", 76], ["Boca Juniors", 75], ["Racing Club", 74], 
             ["Estudiantes de La Plata", 73], ["Vélez Sarsfield", 73], ["Rosario Central", 73], 
@@ -19,6 +20,7 @@ export const SOUTH_AMERICA_LEAGUES: Record<string, { country: string, name: stri
     'bra_seria': {
         country: 'Brasil',
         name: 'Brasileirão Série A',
+        formato: 'liga',
         teams: [
             ["Flamengo", 79], ["Palmeiras", 79], ["Atlético Mineiro", 76], 
             ["São Paulo", 75], ["Fluminense", 75], ["Internacional", 74], 
@@ -32,6 +34,7 @@ export const SOUTH_AMERICA_LEAGUES: Record<string, { country: string, name: stri
     'uru_primera': {
         country: 'Uruguay',
         name: 'Primera División',
+        formato: 'liga',
         teams: [
             ["Peñarol", 71], ["Nacional", 71], ["Liverpool Montevideo", 68], 
             ["Defensor Sporting", 67], ["Boston River", 66], ["Danubio", 66], 
@@ -43,6 +46,7 @@ export const SOUTH_AMERICA_LEAGUES: Record<string, { country: string, name: stri
     'col_primera': {
         country: 'Colombia',
         name: 'Liga BetPlay',
+        formato: 'liga',
         teams: [
             ["Millonarios", 71], ["Junior de Barranquilla", 71], ["Atlético Nacional", 70], 
             ["Independiente Medellín", 70], ["América de Cali", 69], ["Santa Fe", 69], 
@@ -55,6 +59,7 @@ export const SOUTH_AMERICA_LEAGUES: Record<string, { country: string, name: stri
     'chi_primera': {
         country: 'Chile',
         name: 'Primera División',
+        formato: 'liga',
         teams: [
             ["Colo-Colo", 71], ["Universidad de Chile", 70], ["Universidad Católica", 70], 
             ["Palestino", 68], ["Huachipato", 67], ["Unión Española", 67], 
@@ -66,6 +71,7 @@ export const SOUTH_AMERICA_LEAGUES: Record<string, { country: string, name: stri
     'ecu_primera': {
         country: 'Ecuador',
         name: 'Liga Pro',
+        formato: 'liga',
         teams: [
             ["Independiente del Valle", 72], ["LDU Quito", 72], ["Barcelona SC", 71], 
             ["Emelec", 70], ["Universidad Católica Ecuador", 67], ["Aucas", 67], 
@@ -77,6 +83,7 @@ export const SOUTH_AMERICA_LEAGUES: Record<string, { country: string, name: stri
     'par_primera': {
         country: 'Paraguay',
         name: 'División Profesional',
+        formato: 'liga',
         teams: [
             ["Olimpia", 71], ["Cerro Porteño", 71], ["Libertad", 71], 
             ["Guaraní", 67], ["Sportivo Luqueño", 65], ["Nacional Asunción", 65], 
@@ -87,6 +94,7 @@ export const SOUTH_AMERICA_LEAGUES: Record<string, { country: string, name: stri
     'per_primera': {
         country: 'Perú',
         name: 'Liga 1',
+        formato: 'liga',
         teams: [
             ["Universitario de Deportes", 70], ["Alianza Lima", 70], ["Sporting Cristal", 70], 
             ["Melgar", 68], ["Cienciano", 66], ["Sport Huancayo", 65], 
@@ -99,6 +107,7 @@ export const SOUTH_AMERICA_LEAGUES: Record<string, { country: string, name: stri
     'ven_primera': {
         country: 'Venezuela',
         name: 'FUTVE',
+        formato: 'liga',
         teams: [
             ["Deportivo Táchira", 67], ["Caracas FC", 67], ["Metropolitanos", 65], 
             ["Monagas", 64], ["Academia Puerto Cabello", 64], ["Universidad Central", 63], 
@@ -109,6 +118,7 @@ export const SOUTH_AMERICA_LEAGUES: Record<string, { country: string, name: stri
     'bol_primera': {
         country: 'Bolivia',
         name: 'División Profesional',
+        formato: 'liga',
         teams: [
             ["Bolívar", 70], ["The Strongest", 69], ["Always Ready", 67], 
             ["Wilstermann", 65], ["Blooming", 64], ["Oriente Petrolero", 64], 

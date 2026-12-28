@@ -1,6 +1,9 @@
+export type Position = 'GK' | 'CB' | 'LB' | 'RB' | 'LWB' | 'RWB' | 'CDM' | 'CM' | 'CAM' | 'LM' | 'RM' | 'LW' | 'RW' | 'CF' | 'ST';
+
 export interface Player {
     name: string;
-    position: string;
+    position: Position;
+    secondaryPositions: Position[];
     age: number;
     overall: number;
     potential: number;
@@ -46,6 +49,7 @@ export interface TeamStats {
 
 export interface SimulationResult {
     campeon: string;
+    formato: 'liga' | 'copa';
     tablaZonaA: TeamStats[];
     tablaZonaB: TeamStats[];
     historialUsuario: Record<string, PlayerRating>[];
@@ -53,5 +57,6 @@ export interface SimulationResult {
     revalorizacion: RevaluationReport[];
     equiposActualizados: Team[];
     retirados: string[];
-    mundoActualizado: Record<string, Team[]>; 
+    mundoActualizado: Record<string, Team[]>;
+    libresActualizados: Player[]; 
 }

@@ -46,9 +46,25 @@ export default function ResultsScreen({ result, team, elapsed, onViewSquad, onNe
         </div>
       </div>
       
-      <div className="results-grid">
-        <Standings title="Zona A" rows={result.tablaZonaA} userTeam={team.nombre} />
-        <Standings title="Zona B" rows={result.tablaZonaB} userTeam={team.nombre} />
+<div className="results-grid">
+        {(() => {
+          if (result.formato === 'liga') {
+            return (
+              <div style={{ gridColumn: '1 / -1' }}>
+                <Standings title="Tabla de Posiciones" rows={result.tablaZonaA} userTeam={team.nombre} />
+              </div>
+            );
+          } 
+          if (result.formato === 'copa_de_la_liga') {
+            return (
+              <>
+                <Standings title="Zona A" rows={result.tablaZonaA} userTeam={team.nombre} />
+                <Standings title="Zona B" rows={result.tablaZonaB} userTeam={team.nombre} />
+              </>
+            );
+          }
+          throw new Error(`Error formato de torneo ('${result.formato}')`);
+        })()}
       </div>
       
       <div className="results-grid lower">
@@ -81,7 +97,7 @@ export default function ResultsScreen({ result, team, elapsed, onViewSquad, onNe
         {result.retirados && result.retirados.length > 0 && (
           <div className="panel rankings" style={{ gridColumn: '1 / -1' }}>
             <div className="section-title">
-              <div><small>NOTICIAS</small><h2>Retiros y Regens</h2></div>
+              <div><small>NOTICIAS</small><h2>Movimientos del Club</h2></div>
               <span>{result.retirados.length} jugadores</span>
             </div>
             {result.retirados.map((noticia, index) => (

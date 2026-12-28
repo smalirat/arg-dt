@@ -1,7 +1,8 @@
-export const EUROPE_LEAGUES: Record<string, { country: string, name: string, teams: [string, number][] }> = {
+export const EUROPE_LEAGUES: Record<string, { country: string, name: string, formato: string, teams: [string, number][] }> = {
     'eng_pl': {
         country: 'Inglaterra',
         name: 'Premier League',
+        formato: 'liga',
         teams: [
             ["Arsenal", 84], ["Liverpool", 84], ["Manchester City", 84],
             ["Aston Villa", 81], ["Chelsea", 81], ["Newcastle United", 81],
@@ -15,12 +16,12 @@ export const EUROPE_LEAGUES: Record<string, { country: string, name: string, tea
     'esp_laliga': {
         country: 'España',
         name: 'La Liga',
+        formato: 'liga',
         teams: [
             ["Real Madrid", 85], ["Barcelona", 83], ["Atlético de Madrid", 81],
             ["Real Sociedad", 79], ["Athletic Club", 79], ["Villarreal", 78],
             ["Real Betis", 78], ["Girona", 77], ["Sevilla", 77],
-            ["Valencia", 76], ["Celta de Vigo", 75], ["Osasuna", 75],
-            ["Getafe", 74], ["Mallorca", 74], ["Rayo Vallecano", 74],
+             ["Getafe", 74], ["Mallorca", 74], ["Rayo Vallecano", 74],
             ["Alavés", 73], ["Las Palmas", 73], ["Leganés", 72],
             ["Real Valladolid", 72], ["Espanyol", 72]
         ]
@@ -28,6 +29,7 @@ export const EUROPE_LEAGUES: Record<string, { country: string, name: string, tea
     'ita_seriea': {
         country: 'Italia',
         name: 'Serie A',
+        formato: 'liga',
         teams: [
             ["Inter", 83], ["Juventus", 81], ["AC Milan", 81],
             ["Napoli", 80], ["Atalanta", 80], ["Lazio", 78],
@@ -41,6 +43,7 @@ export const EUROPE_LEAGUES: Record<string, { country: string, name: string, tea
     'ger_bundesliga': {
         country: 'Alemania',
         name: 'Bundesliga',
+        formato: 'liga',
         teams: [
             ["Bayern München", 84], ["Bayer Leverkusen", 83], ["Borussia Dortmund", 81],
             ["RB Leipzig", 81], ["VfB Stuttgart", 78], ["Eintracht Frankfurt", 77],
@@ -53,6 +56,7 @@ export const EUROPE_LEAGUES: Record<string, { country: string, name: string, tea
     'fra_ligue1': {
         country: 'Francia',
         name: 'Ligue 1',
+        formato: 'liga',
         teams: [
             ["Paris Saint-Germain", 84], ["AS Monaco", 79], ["Olympique de Marseille", 78],
             ["Lille OSC", 78], ["OGC Nice", 77], ["Stade Rennais", 76],
@@ -65,6 +69,7 @@ export const EUROPE_LEAGUES: Record<string, { country: string, name: string, tea
     'ned_eredivisie': {
         country: 'Países Bajos',
         name: 'Eredivisie',
+        formato: 'liga',
         teams: [
             ["Ajax", 77], ["PSV", 79], ["Feyenoord", 78],
             ["AZ Alkmaar", 75], ["FC Twente", 74], ["FC Utrecht", 73],
@@ -77,6 +82,7 @@ export const EUROPE_LEAGUES: Record<string, { country: string, name: string, tea
     'por_liga': {
         country: 'Portugal',
         name: 'Liga Portugal',
+        formato: 'liga',
         teams: [
             ["Benfica", 79], ["Sporting CP", 79], ["Porto", 79],
             ["Braga", 76], ["Vitória Guimarães", 73], ["Arouca", 71],
@@ -89,6 +95,7 @@ export const EUROPE_LEAGUES: Record<string, { country: string, name: string, tea
     'tur_superlig': {
         country: 'Turquía',
         name: 'Süper Lig',
+        formato: 'liga',
         teams: [
             ["Galatasaray", 78], ["Fenerbahçe", 78], ["Beşiktaş", 76],
             ["Trabzonspor", 75], ["İstanbul Başakşehir", 73], ["Adana Demirspor", 72],
